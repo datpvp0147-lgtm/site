@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiên Long Truyện - Đỉnh Cao Anime</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #050505; color: #e5e7eb; font-family: 'Segoe UI', sans-serif; }
+        .gold-gradient { background: linear-gradient(90deg, #D4AF37 0%, #F9E27D 50%, #D4AF37 100%); }
+        .text-gold { color: #D4AF37; }
+        .border-gold { border-color: #D4AF37; }
+        .bg-dark-card { background-color: #121212; }
+        .movie-card:hover { transform: translateY(-10px); transition: all 0.3s ease; border: 1px solid #D4AF37; }
+    </style>
+</head>
+<body x-data="{ openSearch: false, mobileMenu: false }">
+
+    <header class="sticky top-0 z-50 bg-black/90 border-b border-yellow-900/30 backdrop-blur-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-8">
+                <h1 class="text-2xl font-bold tracking-tighter uppercase italic">
+                    <span class="text-white">Thiên Long</span><span class="text-gold"> Truyện</span>
+                </h1>
+                <nav class="hidden md:flex space-x-6 font-medium uppercase text-sm">
+                    <a href="#" class="hover:text-gold transition">Trang Chủ</a>
+                    <a href="#" class="hover:text-gold transition">Phim Bộ</a>
+                    <a href="#" class="hover:text-gold transition">Phim Lẻ</a>
+                    <a href="#" class="hover:text-gold transition">Hoàn Thành</a>
+                </nav>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button @click="openSearch = !openSearch" class="text-xl hover:text-gold"><i class="fa fa-search"></i></button>
+                <button class="bg-dark-card border border-gold px-4 py-1 text-gold rounded-full hover:bg-gold hover:text-black transition duration-300">Đăng Nhập</button>
+            </div>
+        </div>
+    </header>
+
+    <div x-show="openSearch" class="fixed inset-0 bg-black/95 z-[60] flex flex-col items-center justify-center p-4">
+        <button @click="openSearch = false" class="absolute top-10 right-10 text-3xl">&times;</button>
+        <input type="text" placeholder="Tìm kiếm Anime cực phẩm..." class="bg-transparent border-b-2 border-gold text-2xl w-full max-w-2xl px-4 py-2 focus:outline-none text-center">
+    </div>
+
+    <section class="relative h-[500px] w-full overflow-hidden">
+        <img src="https://wallpaperaccess.com/full/1151241.jpg" class="w-full h-full object-cover brightness-50" alt="Banner">
+        <div class="absolute inset-0 flex flex-col justify-center container mx-auto px-4">
+            <span class="gold-gradient text-black px-3 py-1 text-xs font-bold w-max mb-4">HOT TRENDING</span>
+            <h2 class="text-5xl font-extrabold mb-4 uppercase">Solo Leveling: Tôi Thăng Cấp Một Mình</h2>
+            <p class="max-w-xl text-gray-300 mb-6 line-clamp-3">Sau khi suýt chết trong một hầm ngục kép, Sung Jin-Woo nhận được một hệ thống bí ẩn giúp anh thăng cấp không giới hạn...</p>
+            <div class="flex space-x-4">
+                <a href="#" class="bg-gold text-black px-8 py-3 font-bold rounded hover:bg-yellow-400 flex items-center">
+                    <i class="fa fa-play mr-2"></i> XEM NGAY
+                </a>
+                <a href="#" class="bg-white/10 backdrop-blur-md px-8 py-3 font-bold rounded hover:bg-white/20">Chi Tiết</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-12">
+        
+        <div class="flex justify-between items-end mb-8 border-l-4 border-gold pl-4">
+            <div>
+                <h3 class="text-2xl font-bold uppercase">Phim Mới Cập Nhật</h3>
+                <p class="text-gray-500 text-sm">Cập nhật lúc: 2 giờ trước</p>
+            </div>
+            <a href="#" class="text-gold hover:underline">Xem tất cả <i class="fa fa-angle-right"></i></a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <template x-for="i in [1,2,3,4,5,6,7,8,9,10]" :key="i">
+                <div class="movie-card bg-dark-card rounded-lg overflow-hidden relative group cursor-pointer border border-gray-800">
+                    <div class="relative h-72">
+                        <img src="https://m.media-amazon.com/images/M/MV5BODcwNWE3OTItMDQ4ZC00YWJmLWFlOTAtOTc3ZTE3NTVmMDBlXkEyXkFqcGdeQXVyMjQwMjkzNjk@._V1_.jpg" class="w-full h-full object-cover">
+                        <div class="absolute top-2 left-2 bg-red-600 text-white text-[10px] px-2 py-1 rounded font-bold">Tập 12/??</div>
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                            <i class="fa fa-play-circle text-5xl text-gold"></i>
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <h4 class="font-bold text-sm truncate group-hover:text-gold transition">Đấu La Đại Lục 2: Tuyệt Thế Đường Môn</h4>
+                        <p class="text-xs text-gray-500 mt-1">2024 • 24 phút</p>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </main>
+
+    <footer class="bg-black border-t border-yellow-900/30 py-10 mt-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold italic mb-4 text-gold">THIÊN LONG TRUYỆN</h2>
+            <p class="text-gray-500 max-w-2xl mx-auto text-sm">
+                Trang web xem anime trực tuyến miễn phí, chất lượng cao với phụ đề tiếng Việt nhanh nhất.
+                Mọi nội dung đều được sưu tầm từ internet.
+            </p>
+            <div class="flex justify-center space-x-6 mt-6">
+                <a href="#" class="text-gray-400 hover:text-gold"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-gray-400 hover:text-gold"><i class="fab fa-discord"></i></a>
+                <a href="#" class="text-gray-400 hover:text-gold"><i class="fab fa-telegram"></i></a>
+            </div>
+            <div class="mt-8 text-xs text-gray-600 italic">
+                &copy; 2026 Thiên Long Truyện. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
